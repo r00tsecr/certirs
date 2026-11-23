@@ -1,10 +1,12 @@
 # Certipy - AD CS Attack & Enumeration Toolkit
 
 [![PyPI version](https://img.shields.io/pypi/v/certipy-ad?v5.0.3)](https://pypi.org/project/certipy-ad/)
-![Python](https://img.shields.io/badge/python-3.12+-blue.svg)
+![Rust](https://img.shields.io/badge/rust-1.75+-orange.svg)
 ![License](https://img.shields.io/github/license/ly4k/Certipy)
 
 **Certipy** is a powerful offensive and defensive toolkit for enumerating and abusing Active Directory Certificate Services (AD CS). It helps red teamers, penetration testers, and defenders assess AD CS misconfigurations - including full support for identifying and exploiting all known **ESC1-ESC17** attack paths.
+
+The shipped user-facing CLI is the Rust binary built from this repository (`cargo build --release`). The original Python package remains in-tree as a reference implementation.
 
 > [!WARNING]
 > Use only in environments where you have explicit authorization. Unauthorized use may be illegal.
@@ -31,7 +33,29 @@ Read the full **step-by-step usage guide**, including installation, vulnerabilit
 
 ## ⚙️ Installation
 
-See the [Installation Guide](https://github.com/ly4k/Certipy/wiki/04-%E2%80%90-Installation) for instructions on how to install Certipy.
+Build the shipped Rust CLI:
+
+```bash
+cargo build --release
+./target/release/certipy --help
+```
+
+The binary exposes the original actions: `account`, `auth`, `ca`, `cert`, `find`, `parse`, `forge`, `relay`, `req`, `shadow`, and `template`.
+
+Offline examples:
+
+```bash
+# Forge a certificate with UPN/DNS/SID identities
+certipy forge --upn administrator@corp.local --dns dc.corp.local --sid S-1-5-21-1-2-3-500 --out forged.pfx
+
+# Inspect identities and convert formats
+certipy cert --pfx forged.pfx
+
+# Offline template analysis from BOF/registry dumps
+certipy parse tests/fixtures/esc1.bof --stdout --vulnerable --sids S-1-5-21-1-2-3-1104 --published ESC1Template
+```
+
+See the [Installation Guide](https://github.com/ly4k/Certipy/wiki/04-%E2%80%90-Installation) for the historical Python package instructions.
 
 ---
 
