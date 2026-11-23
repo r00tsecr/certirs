@@ -1,12 +1,11 @@
 # Certipy - AD CS Attack & Enumeration Toolkit
 
-[![PyPI version](https://img.shields.io/pypi/v/certipy-ad?v5.0.3)](https://pypi.org/project/certipy-ad/)
 ![Rust](https://img.shields.io/badge/rust-1.75+-orange.svg)
-![License](https://img.shields.io/github/license/ly4k/Certipy)
+![License](https://img.shields.io/github/license/r00tsecr/certirs)
 
 **Certipy** is a powerful offensive and defensive toolkit for enumerating and abusing Active Directory Certificate Services (AD CS). It helps red teamers, penetration testers, and defenders assess AD CS misconfigurations - including full support for identifying and exploiting all known **ESC1-ESC17** attack paths.
 
-The shipped user-facing CLI is the Rust binary built from this repository (`cargo build --release`). The original Python package remains in-tree as a reference implementation.
+The CLI is the Rust binary built from this repository (`cargo build --release`).
 
 > [!WARNING]
 > Use only in environments where you have explicit authorization. Unauthorized use may be illegal.
@@ -54,8 +53,6 @@ certipy cert --pfx forged.pfx
 # Offline template analysis from BOF/registry dumps
 certipy parse tests/fixtures/esc1.bof --stdout --vulnerable --sids S-1-5-21-1-2-3-1104 --published ESC1Template
 ```
-
-See the [Installation Guide](https://github.com/ly4k/Certipy/wiki/04-%E2%80%90-Installation) for the historical Python package instructions.
 
 ---
 

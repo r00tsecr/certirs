@@ -12,37 +12,18 @@ Please use the appropriate issue template when opening a new issue:
 - 🙋 **Help Requests**: For general questions or clarification on usage, not tied to a specific error.
 - ✨ **Feature Requests**: Describe the feature, your use case, and any alternatives or examples.
 
-👉 Issue templates will guide you when you [open an issue](https://github.com/ly4k/Certipy/issues/new/choose).
+👉 Issue templates will guide you when you [open an issue](https://github.com/r00tsecr/certirs/issues/new/choose).
 
 ---
 
 ## 🧑‍💻 Code Contributions
 
-### 🧼 Code Style
-
-Certipy uses:
-
-- [`black`](https://black.readthedocs.io/) for code formatting
-- [`isort`](https://pycqa.github.io/isort/) for import sorting (configured for black compatibility)
-- [`pyright`](https://github.com/microsoft/pyright) for type checking
-- [`flake8`](https://flake8.pycqa.org/en/latest/) for linting
-
 ### 🛠 Development Setup
 
-```bash
-# Setup virtual environment
-python3 -m venv venv
-source venv/bin/activate
-
-# Install dev dependencies
-pip install -e .
-pip install black isort pyright flake8 pep8-naming
-````
-
-### 🔍 Code Quality Checks (before committing)
+The project is a Rust crate. Build and test with:
 
 ```bash
-flake8 ./certipy && isort . && black . && pyright
+cargo test
 ```
 
 ---
@@ -82,7 +63,7 @@ You can help improve the documentation! To do so:
 
 ## 💬 Need Help?
 
-Feel free to open a [Help Request](https://github.com/ly4k/Certipy/issues/new/choose) - just be clear about what you’re trying to accomplish and what you’ve tried.
+Feel free to open a [Help Request](https://github.com/r00tsecr/certirs/issues/new/choose) - just be clear about what you’re trying to accomplish and what you’ve tried.
 
 ---
 
