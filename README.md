@@ -2,6 +2,7 @@
 
 ![Rust](https://img.shields.io/badge/rust-1.75+-orange.svg)
 ![License](https://img.shields.io/github/license/r00tsecr/certirs)
+![CI](https://github.com/r00tsecr/certirs/actions/workflows/ci.yml/badge.svg)
 
 **Certipy** is a powerful offensive and defensive toolkit for enumerating and abusing Active Directory Certificate Services (AD CS). It helps red teamers, penetration testers, and defenders assess AD CS misconfigurations - including full support for identifying and exploiting all known **ESC1-ESC17** attack paths.
 
@@ -37,6 +38,21 @@ Build the shipped Rust CLI:
 ```bash
 cargo build --release
 ./target/release/certipy --help
+```
+
+Tagged releases (`v*`) publish build artifacts on the [release page](https://github.com/r00tsecr/certirs/releases):
+
+| File | Contents |
+| --- | --- |
+| `certipy-linux-x86_64.tar.gz` | Linux x86_64 `certipy` |
+| `certipy-linux-aarch64.tar.gz` | Linux aarch64 `certipy` |
+| `certipy-windows-x86_64.exe` | Windows x86_64 executable |
+| `SHA256SUMS` | SHA-256 checksums of those files |
+
+```bash
+curl -LO https://github.com/r00tsecr/certirs/releases/latest/download/certipy-linux-x86_64.tar.gz
+tar -xzf certipy-linux-x86_64.tar.gz
+./certipy --help
 ```
 
 The binary exposes the original actions: `account`, `auth`, `ca`, `cert`, `find`, `parse`, `forge`, `relay`, `req`, `shadow`, and `template`.
