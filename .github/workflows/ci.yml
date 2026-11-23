@@ -98,13 +98,14 @@ jobs:
       - name: Package
         run: |
           set -eu
-          mkdir -p dist/pkg
-          install -m 755 "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/pkg/${{ matrix.bin }}"
+          built="target/${{ matrix.target }}/release/${{ matrix.bin }}"
+          mkdir -p dist
           if [ "${{ matrix.package }}" = "tar" ]; then
-            install -m 755 "dist/pkg/${{ matrix.bin }}" dist/pkg/certipy
+            mkdir -p dist/pkg
+            install -m 755 "$built" dist/pkg/certipy
             tar -C dist/pkg -czf "dist/${{ matrix.asset }}" certipy
           else
-            install -m 755 "dist/pkg/${{ matrix.bin }}" "dist/${{ matrix.asset }}"
+            install -m 755 "$built" "dist/${{ matrix.asset }}"
           fi
 
       - name: Upload build
