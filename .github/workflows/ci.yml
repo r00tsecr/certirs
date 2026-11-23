@@ -78,10 +78,14 @@ jobs:
 
       - name: Install build dependencies
         run: |
+          set -eu
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config perl
           if [ "${{ matrix.target }}" = "x86_64-pc-windows-gnu" ]; then
             sudo apt-get install -y gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+            for tool in gcc g++ ar windres ranlib; do
+              sudo ln -sfn "/usr/bin/x86_64-w64-mingw32-${tool}" "/usr/local/bin/x86_64-pc-windows-gnu-${tool}"
+            done
           fi
 
       - name: Build release binary
@@ -117,6 +121,7 @@ jobs:
     needs: [test, build]
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
     steps:
       - name: Download builds
