@@ -26,7 +26,7 @@ The project is a Rust crate. Build and test with:
 cargo test --locked
 ```
 
-Push and pull request runs execute that test on `ubuntu-24.04` and `ubuntu-24.04-arm`, and build Linux x86_64, Linux aarch64, and Windows x86_64 release binaries. A tag named `v*` publishes those binaries as a GitHub release.
+Push and pull request runs execute that test on `ubuntu-24.04` and `ubuntu-24.04-arm`, and build Linux x86_64, Linux aarch64, and Windows x86_64 release binaries. A push to `main` publishes those binaries on the `continuous` prerelease. A version tag publishes a stable release.
 
 ---
 

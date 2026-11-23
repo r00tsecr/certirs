@@ -40,7 +40,7 @@ cargo build --release
 ./target/release/certipy --help
 ```
 
-Tagged releases (`v*`) publish build artifacts on the [release page](https://github.com/r00tsecr/certirs/releases):
+A push to `main` publishes the [continuous prerelease](https://github.com/r00tsecr/certirs/releases/tag/continuous). A version tag (`v1.2.3` or `1.2.3`) publishes a stable release on the [release page](https://github.com/r00tsecr/certirs/releases). Each release contains:
 
 | File | Contents |
 | --- | --- |
@@ -50,7 +50,7 @@ Tagged releases (`v*`) publish build artifacts on the [release page](https://git
 | `SHA256SUMS` | SHA-256 checksums of those files |
 
 ```bash
-curl -LO https://github.com/r00tsecr/certirs/releases/latest/download/certipy-linux-x86_64.tar.gz
+curl -LO https://github.com/r00tsecr/certirs/releases/download/continuous/certipy-linux-x86_64.tar.gz
 tar -xzf certipy-linux-x86_64.tar.gz
 ./certipy --help
 ```
